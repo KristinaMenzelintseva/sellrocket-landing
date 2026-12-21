@@ -41,16 +41,19 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   font:600 16px/16px var(--sans);letter-spacing:-.31px;color:#1d1d1b;overflow:hidden;position:relative;transition:box-shadow .4s var(--ease)}
 .btn .ar{width:38px;height:36px;border-radius:8px;background:#000;display:grid;place-items:center;overflow:hidden;position:relative}
 .btn .ar img{width:16px;height:18px;transform:rotate(-41deg);transition:transform .45s var(--ease)}
-.btn .ar img+img{position:absolute;transform:rotate(-41deg) translate(-26px,0);}
+.btn .ar img+img{position:absolute;left:11px;top:9px;transform:rotate(-41deg) translate(-46px,0)}
 .btn:hover{box-shadow:0 0 0 4px #ffffff22}
-.btn:hover .ar img:first-child{transform:rotate(-41deg) translate(26px,0)}
+.btn:hover .ar img:first-child{transform:rotate(-41deg) translate(46px,0)}
 .btn:hover .ar img+img{transform:rotate(-41deg) translate(0,0)}
 .nav-ar{display:flex;gap:12px}
 .nav-ar button{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}
 .nav-ar .pv{background:#ffffff1a}
 .nav-ar .nx{background:#fff}
-.nav-ar .pv svg path{stroke:#fff}
-.nav-ar .nx svg path{stroke:#0b0d1d}
+.nav-ar .pv{color:#fff}
+.nav-ar .nx{color:#0b0d1d}
+.nav-ar svg{transition:transform .35s var(--ease)}
+.nav-ar .nx:hover svg{transform:translateX(3px)}
+.nav-ar .pv:hover svg{transform:scaleX(-1) translateX(3px)!important}
 .nav-ar button:hover{transform:scale(.94)}
 .nav-ar .pv:hover{background:#ffffff33}
 
@@ -83,8 +86,12 @@ html.mo .rv-s.vis{opacity:1;transform:none}
 .hcard .sub{margin:12px auto 32px;font:500 19px/26px var(--sans);letter-spacing:-.5px;max-width:1078px;text-wrap:balance}
 .hcard .btn{padding-right:10px}
 html.mo .hcard .bg{animation:heroIn 1.8s var(--ease) both}
+html.mo .fcard .land{transform:scale(1.08);transition:transform 2.4s var(--ease)}
+html.mo .fcard.vis .land{transform:none}
+html.mo .apps.vis .sl[data-p="c"]{animation:popIn 1.3s var(--ease) both .15s}
+@keyframes popIn{from{transform:translateY(60px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 @keyframes heroIn{from{opacity:0;filter:brightness(.6)}to{opacity:1;filter:none}}
-html.mo .hcard h1 .ln{display:block;overflow:hidden}
+html.mo .hcard h1 .ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
 html.mo .hcard h1 .ln>span{display:block;animation:lineUp 1.1s var(--ease) both;animation-delay:var(--d)}
 @keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
 
@@ -109,11 +116,16 @@ html.mo .marq .track{animation:marq 40s linear infinite}
 .stat{width:319px}
 .stat:first-child{width:369px}
 .stat .ic{height:79px;display:flex;align-items:center}
-.stat .ic img{transition:transform .6s var(--ease)}
-.stat:hover .ic img{transform:rotate(-6deg) scale(1.06)}
+.stat .ic svg{transition:transform .6s var(--ease)}
+.stat:hover .ic svg{transform:rotate(-6deg) scale(1.06)}
 .stat .rule{height:1px;width:318px;background:linear-gradient(90deg,#ffffff26,#ffffff08);margin:24px 0;position:relative;overflow:hidden}
 .stat .rule::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--violet),var(--violet2));transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease) .2s}
 .stat.vis .rule::after{transform:scaleX(1)}
+.asm path{transform-box:fill-box;transform-origin:50% 50%}
+html.mo .stat .asm path{opacity:0;stroke-dasharray:1;stroke-dashoffset:1;transform:translate(calc(var(--i)*-1.5px),14px) scale(.7) rotate(-8deg)}
+html.mo .stat.vis .asm path{animation:asm 1.2s var(--ease) forwards;animation-delay:calc(var(--d,0s) + .15s + var(--i)*55ms)}
+@keyframes asm{0%{opacity:0;stroke-dashoffset:1;transform:translate(calc(var(--i)*-1.5px),14px) scale(.7) rotate(-8deg)}35%{opacity:1}100%{opacity:1;stroke-dashoffset:0;transform:none}}
+.stat .num{font-variant-numeric:tabular-nums}
 .stat .num{font:400 32px/40px var(--serif);font-style:italic;letter-spacing:-2px;text-transform:lowercase}
 .stat p{margin-top:16px;font:400 16px/20px var(--sans);color:var(--ink)}
 
@@ -133,8 +145,12 @@ html.mo .marq .track{animation:marq 40s linear infinite}
 .tabs.paused .tab.on::before{transition:none}
 .screen{width:1114px}
 .screen .shot{height:678px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(180deg,#1a1c35,#0b0c1c)}
-.screen .shot img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:opacity .5s var(--ease),transform .9s var(--ease)}
-.screen .shot.sw img{opacity:.25;transform:scale(.985)}
+.screen .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;transform:scale(1.04) translateY(18px);filter:blur(6px);
+  transition:opacity .7s var(--ease),transform 1.1s var(--ease),filter .7s var(--ease)}
+.screen .shot img.on{opacity:1;transform:none;filter:none;z-index:1}
+.screen .shot img.ai{object-position:72% 0;transform-origin:70% 20%}
+.screen .shot img.ai.on{transform:scale(1.35)}
+.screen .shot img.ai:not(.on){transform:scale(1.45) translateY(18px)}
 .screen .cap{padding-top:40px;padding-bottom:24px;min-height:146px}
 .screen .cap h3{font:400 44px/50px var(--serif);font-style:italic;letter-spacing:-1.54px}
 .screen .cap p{margin-top:16px;font:400 18px/24px var(--sans);color:var(--ink);max-width:898px}
@@ -207,8 +223,14 @@ html.mo .marq .track{animation:marq 40s linear infinite}
 .integ .l .h2{width:749px}
 .integ .l .lead{width:524px}
 .integ .grid{width:853px;height:644px;margin-top:-8px;position:relative;overflow:hidden;
-  -webkit-mask:radial-gradient(120% 110% at 55% 45%,#000 55%,transparent 82%);mask:radial-gradient(120% 110% at 55% 45%,#000 55%,transparent 82%)}
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 16%,#000 100%),linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent 0,#000 16%,#000 100%),linear-gradient(180deg,transparent 0,#000 24%,#000 76%,transparent 100%);mask-composite:intersect}
+.integ{overflow:hidden}
+.integ .grid img{mix-blend-mode:lighten}
 .integ .grid img{width:100%;height:100%;transition:transform 1.4s var(--ease)}
+.integ .grid::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#8f6bff33 50%,transparent 65%);transform:translateX(-100%)}
+html.mo .integ .grid.vis::after{animation:sweep 2.2s var(--ease) .5s both}
+@keyframes sweep{to{transform:translateX(100%)}}
 .integ .grid .glow{position:absolute;width:260px;height:260px;border-radius:50%;left:0;top:0;pointer-events:none;
   background:radial-gradient(closest-side,#7b52ff55,transparent);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s;mix-blend-mode:screen}
 .integ .grid:hover .glow{opacity:1}
@@ -228,15 +250,25 @@ html.mo .marq .track{animation:marq 40s linear infinite}
 .tc .by{display:flex;align-items:center;gap:16px;position:relative}
 .tc .by b{display:block;font:600 20px/24px var(--sans);letter-spacing:-1px}
 .tc .by small{display:block;margin-top:4px;font:400 16.5px/23.6px var(--sans);color:var(--ink)}
-.tc.hl{width:614px;border-color:#2d2f68}
-.tc.hl .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.4s var(--ease)}
-.tc.hl::before{content:"";position:absolute;inset:0;z-index:0;
+.tc{flex:1 1 0;width:auto;transition:flex-grow .8s var(--ease),border-color .5s,opacity .9s var(--ease),transform .9s var(--ease)}
+.tc .bgimg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s var(--ease),transform 1.4s var(--ease)}
+.tc::after{content:"";position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;transition:opacity .7s var(--ease);
   background:linear-gradient(180deg,rgba(118,128,212,.92) 0%,rgba(110,122,214,.78) 34%,rgba(36,74,200,.45) 62%,rgba(10,32,130,.55) 100%),radial-gradient(#ffffff2e 1px,transparent 1.3px) 0 0/9px 9px}
-.tc.hl>*:not(.bgimg){position:relative;z-index:1}
-.tc.hl p{width:540px;color:#fff}
-.tc.hl:hover .bgimg{transform:scale(1.06)}
+html.mo .tc.rv{transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),flex-grow .8s var(--ease),border-color .5s}
+.tc>*:not(.bgimg){position:relative;z-index:2}
+.tc p{width:auto;max-width:540px;transition:color .5s}
+.tc .qi{transition:transform .7s var(--ease)}
+@media (hover:hover) and (min-width:1100px){
+  .tc.act{flex-grow:1.43;border-color:#2d2f68}
+  .tc.act .bgimg{opacity:1;transform:scale(1.02)}
+  .tc.act::after{opacity:1}
+  .tc.act p{color:#fff}
+  .tc.act .qi{transform:translateY(-4px) rotate(-4deg)}
+}
 .tc .ava{width:48px;height:48px;border-radius:6px;overflow:hidden;border:2px solid #fff}
 .cust .nav-ar{justify-content:center;margin-top:80px}
+.cust .nav-ar .pv,.why .nav-ar .pv{background:#1c1e2e}
+.cust .nav-ar .pv:hover{background:#2a2c40}
 
 /* ---------- 10 · alternative 2 + screens ---------- */
 .alt2{padding:160px 0 200px}
@@ -245,8 +277,20 @@ html.mo .marq .track{animation:marq 40s linear infinite}
 .alt2 .top .h2{width:782px}
 .alt2 .top .r{width:583px;display:flex;flex-direction:column;gap:40px;align-items:flex-start;padding-bottom:6px}
 .alt2 .top .r .lead{line-height:28px}
-.apps{margin:160px auto 0;width:1512px;height:822px;position:relative}
-.apps img{width:100%;height:100%;border-radius:24px}
+.apps{margin:160px auto 0;width:1512px;height:822px;position:relative;border-radius:32px;overflow:hidden;touch-action:pan-y;
+  background:radial-gradient(120% 120% at 50% 100%,rgba(102,51,238,0) 40%,#6633ee 70%,#fff 100%),#020415}
+.apps .sl{position:absolute;margin:0;border-radius:14px;overflow:hidden;background:#1e1e1e;box-shadow:0 30px 80px -20px #000a,0 0 0 1px #ffffff14;cursor:pointer;
+  transition:left .9s var(--ease),top .9s var(--ease),width .9s var(--ease),height .9s var(--ease),opacity .9s var(--ease),filter .9s var(--ease)}
+.apps .sl img{width:100%;height:100%;object-fit:cover;object-position:left top;pointer-events:none}
+.apps .sl[data-p="c"]{left:12.1%;top:9.7%;width:75.8%;height:80.7%;z-index:2;cursor:default}
+.apps .sl[data-p="l"]{left:-56%;top:15.5%;width:65%;height:69.2%;opacity:.45;filter:brightness(.6);z-index:1}
+.apps .sl[data-p="r"]{left:91%;top:15.5%;width:65%;height:69.2%;opacity:.45;filter:brightness(.6);z-index:1}
+.apps .sl[data-p="l"]:hover,.apps .sl[data-p="r"]:hover{opacity:.7;filter:brightness(.8)}
+.apps-ui{width:1512px;margin:40px auto 0;display:flex;justify-content:space-between;align-items:center}
+.dots{display:flex;gap:10px}
+.dots button{width:28px;height:4px;border-radius:4px;background:#ffffff26;position:relative;overflow:hidden}
+.dots button::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#6633ee,#a584ff);transform:scaleX(0);transform-origin:left}
+.dots button.on::after{transform:scaleX(1);transition:transform 5s linear}
 
 /* ---------- 11 · FAQ ---------- */
 .faq{padding:120px 100px}
@@ -350,19 +394,20 @@ html.mo .marq .track{animation:marq 40s linear infinite}
   .cust{padding-top:90px;padding-bottom:90px}
   .cust .head .hd,.cust .head .h2,.cust .head .lead{width:100%}
   .cards{flex-direction:column;height:auto;margin-top:56px}
-  .tc,.tc.hl{width:100%;min-height:420px}
-  .tc p,.tc.hl p{width:100%;font-size:17px}
+  .tc{width:100%;min-height:420px;flex:none}
+  .tc p{width:100%;font-size:17px}
   .alt2{padding:90px 0 100px}
   .alt2 .top{flex-direction:column;align-items:flex-start;gap:28px;padding:0 20px}
   .alt2 .top .h2,.alt2 .top .r{width:100%}
-  .apps{width:calc(100% - 40px);height:auto;aspect-ratio:1512/822;margin-top:56px}
+  .apps{width:calc(100% - 40px);height:auto;aspect-ratio:1512/822;margin-top:56px;border-radius:18px}
+  .apps-ui{width:calc(100% - 40px);margin-top:24px}
+  .apps .sl{border-radius:8px}
   .faq .in{width:100%}
   .fq .a p{width:100%}
   .fq .q{font-size:17px;line-height:22px}
   .foot{padding:8px}
   .fcard{height:auto;min-height:760px}
   .fcard .glow{background:linear-gradient(180deg,#6675ff 0,#6e7cff 62%,rgba(126,139,255,.6) 74%,rgba(166,175,255,0) 86%)}
-  .tc.hl::before{background:linear-gradient(180deg,rgba(80,92,200,.92) 0%,rgba(60,80,205,.8) 60%,rgba(10,32,130,.7) 100%),radial-gradient(#ffffff2e 1px,transparent 1.3px) 0 0/9px 9px}
   .fcard .land{left:50%;top:auto;bottom:-120px;transform:translateX(-50%);width:1400px;height:780px}
   .fcard .in{position:relative;left:auto;top:auto;width:100%;flex-direction:column;gap:36px;padding:32px 20px 300px}
   .fcard .l{width:100%}
@@ -379,7 +424,7 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="ar" viewBox="0 0 16 18"><path d="M9.07 14.33 14.4 9 9.07 3.66M14.4 9H1.6" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ar" viewBox="0 0 16 18"><path d="M9.07 14.33 14.4 9 9.07 3.66M14.4 9H1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="chev" viewBox="0 0 20 20"><path d="M5 7.5l5 5 5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div class="page">
@@ -417,7 +462,7 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
 
 <!-- 2 · logos -->
 <section class="sec logos" aria-label="Customers">
-  <div class="marq"><div class="track"><img src="a/logos.svg" alt="Noma, Rivian, Rea, Bowen, Action, Estetik, Sklep Techniczny, Paxit" width="1712" height="86"><img src="a/logos.svg" alt="" aria-hidden="true" width="1712" height="86"></div></div>
+  <div class="marq rv"><div class="track"><img src="a/logos.svg" alt="Noma, Rivian, Rea, Bowen, Action, Estetik, Sklep Techniczny, Paxit" width="1712" height="86"><img src="a/logos.svg" alt="" aria-hidden="true" width="1712" height="86"></div></div>
   <p class="cap rv">Companies running their e-commerce on SellRocket</p>
 </section>
 
@@ -434,10 +479,86 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
     <p class="r lead rv" style="--d:.2s">We are developing SellRocket as part of SellIntegro, a mature technology organization that has been building e-commerce systems for 11 years. SellIntegro and SellRocket are part of the cyber_Folks group, a European leader in e-commerce technology.</p>
   </div>
   <div class="stats">
-    <div class="stat rv" style="--d:0s"><div class="ic"><img src="a/ic_clients.svg" alt="" width="140" height="116" style="margin-top:-18px"></div><div class="rule"></div><div class="num gt" data-count="2500" data-fmt="{n} clients">2,500 clients</div><p>Using our solutions every day</p></div>
-    <div class="stat rv" style="--d:.1s"><div class="ic"><img src="a/ic_people.svg" alt="" width="87" height="87"></div><div class="rule"></div><div class="num gt">25 people, 11 years</div><p>An experienced team that has been developing ecommerce and ERP solutions for years</p></div>
-    <div class="stat rv" style="--d:.2s"><div class="ic"><img src="a/ic_uptime.svg" alt="" width="80" height="80"></div><div class="rule"></div><div class="num gt">99.99% uptime</div><p>Is our standard for SellRocket and SellIntegro platform availability</p></div>
-    <div class="stat rv" style="--d:.3s"><div class="ic"><img src="a/ic_days.svg" alt="" width="66" height="66"></div><div class="rule"></div><div class="num gt">365 days a year</div><p>Business support available daily</p></div>
+    <div class="stat rv" style="--d:0s"><div class="ic"><svg preserveAspectRatio="none" overflow="visible" class="asm" aria-hidden="true" style="display:block;margin-top:-18px" width="140.444" height="116.46" viewBox="0 0 140.444 116.46" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icc-Icon" clip-path="url(#icc-clip0_0_48)">
+<path pathLength="1" style="--i:1" id="icc-Vector" d="M49.3068 19.4579L35.0353 27.732C33.5216 28.6096 32.5898 30.2269 32.5898 31.9766V48.4311C32.5898 50.1706 33.511 51.7801 35.0109 52.6614L49.2823 61.0457C50.8165 61.9471 52.7188 61.9471 54.253 61.0457L68.5244 52.6614C70.0243 51.7801 70.9455 50.1706 70.9455 48.4311V31.9766C70.9455 30.2269 70.0137 28.6096 68.5001 27.732L54.2285 19.4579C52.7065 18.5756 50.8288 18.5756 49.3068 19.4579Z" fill="#6633EE" stroke="white"/>
+<path pathLength="1" style="--i:2" id="icc-Vector_2" d="M49.9336 26.5287L40.0904 32.2185C39.1424 32.7664 38.5586 33.7783 38.5586 34.8732V46.1711C38.5586 47.2597 39.1359 48.267 40.0753 48.8171L49.9184 54.5827C50.8756 55.1432 52.0609 55.1432 53.018 54.5827L62.8612 48.8171C63.8006 48.267 64.3779 47.2597 64.3779 46.1711V34.8732C64.3779 33.7783 63.794 32.7664 62.8459 32.2185L53.0029 26.5287C52.0533 25.9798 50.8832 25.9798 49.9336 26.5287Z" fill="#171717" fill-opacity="0.7" stroke="white"/>
+<path pathLength="1" style="--i:3" id="icc-Vector_3" d="M32.9432 29.5422L51.6734 40.437L70.5279 29.4059" stroke-linecap="round" stroke-linejoin="bevel" stroke="white" stroke-opacity="0.4"/>
+<path pathLength="1" style="--i:4" id="icc-Vector_4" d="M51.6738 40.4369V61.7787" stroke-linecap="round" stroke="#82799B"/>
+<path pathLength="1" style="--i:5" id="icc-Vector_5" d="M11.5783 48.766L1.7352 54.4557C0.7872 55.0036 0.20333 56.0156 0.20333 57.1105V68.4084C0.20333 69.4972 0.780552 70.5042 1.71994 71.0544L11.5631 76.8199C12.5202 77.3807 13.7056 77.3807 14.6628 76.8199L24.5059 71.0544C25.4453 70.5042 26.0226 69.4972 26.0226 68.4084V57.1105C26.0226 56.0156 25.4386 55.0036 24.4906 54.4557L14.6475 48.766C13.6981 48.2173 12.5278 48.2173 11.5783 48.766Z" fill="white" fill-opacity="0.1" stroke="white"/>
+<path pathLength="1" style="--i:6" id="icc-Vector_6" d="M0.652344 55.4913L13.1142 62.7298L25.5761 55.4913" stroke-linecap="round" stroke-linejoin="bevel" stroke="white" stroke-opacity="0.4"/>
+<path pathLength="1" style="--i:7" id="icc-Vector_7" d="M13.1133 62.7291V77.2804" stroke-linecap="round" stroke="#777881"/>
+<path pathLength="1" style="--i:8" id="icc-Vector_8" d="M45.0481 44.9989C45.4392 45.2247 45.7562 45.0417 45.7562 44.5901C45.7562 44.1385 45.4391 43.5893 45.048 43.3635C44.6569 43.1377 44.3399 43.3207 44.3399 43.7723C44.3399 44.2239 44.6569 44.7731 45.0481 44.9989Z" fill="white"/>
+<path pathLength="1" style="--i:9" id="icc-Vector_9" d="M25.4512 55.5731L45.0517 44.186" stroke="white"/>
+<path pathLength="1" style="--i:10" id="icc-Vector_10" d="M94.8946 39.01L80.623 47.2841C79.1094 48.1617 78.1776 49.779 78.1776 51.5287V67.983C78.1776 69.7227 79.0988 71.3322 80.5987 72.2133L94.8701 80.5979C96.4043 81.4992 98.3066 81.4992 99.8408 80.5979L114.112 72.2133C115.612 71.3322 116.533 69.7227 116.533 67.983V51.5287C116.533 49.779 115.601 48.1617 114.088 47.2841L99.8163 39.01C98.2943 38.1276 96.4166 38.1276 94.8946 39.01Z" fill="#6633EE" stroke="white"/>
+<path pathLength="1" style="--i:11" id="icc-Vector_11" d="M95.5215 46.0817L85.6783 51.7714C84.7303 52.3195 84.1465 53.3312 84.1465 54.4264V65.7241C84.1465 66.8129 84.7238 67.8199 85.6632 68.3702L95.5063 74.1356C96.4635 74.6964 97.6488 74.6964 98.6059 74.1356L108.449 68.3702C109.388 67.8199 109.966 66.8129 109.966 65.7241V54.4264C109.966 53.3312 109.382 52.3195 108.434 51.7714L98.5908 46.0817C97.6412 45.533 96.471 45.533 95.5215 46.0817Z" fill="#171717" fill-opacity="0.7" stroke="white"/>
+<path pathLength="1" style="--i:12" id="icc-Vector_12" d="M78.5313 49.0943L97.2615 59.9893L116.116 48.958" stroke-linecap="round" stroke-linejoin="bevel" stroke="white" stroke-opacity="0.4"/>
+<path pathLength="1" style="--i:13" id="icc-Vector_13" d="M97.2617 59.989V81.3308" stroke-linecap="round" stroke="#82799B"/>
+<path pathLength="1" style="--i:14" id="icc-Vector_14" d="M57.166 68.3183L47.3228 74.0078C46.3749 74.5559 45.791 75.5678 45.791 76.6628V87.9607C45.791 89.0493 46.3683 90.0563 47.3077 90.6066L57.1507 96.3722C58.108 96.9328 59.2933 96.9328 60.2505 96.3722L70.0936 90.6066C71.033 90.0563 71.6103 89.0493 71.6103 87.9607V76.6628C71.6103 75.5678 71.0262 74.5559 70.0783 74.0078L60.2351 68.3183C59.2857 67.7694 58.1154 67.7694 57.166 68.3183Z" fill="white" fill-opacity="0.1" stroke="white"/>
+<path pathLength="1" style="--i:15" id="icc-Vector_15" d="M46.2402 75.0435L58.7022 82.2818L71.1641 75.0435" stroke-linecap="round" stroke-linejoin="bevel" stroke="white" stroke-opacity="0.4"/>
+<path pathLength="1" style="--i:16" id="icc-Vector_16" d="M58.7009 82.2812V96.8324" stroke-linecap="round" stroke="#777881"/>
+<path pathLength="1" style="--i:17" id="icc-Vector_17" d="M90.6359 64.5511C91.027 64.7769 91.3441 64.5938 91.3441 64.1422C91.3441 63.6906 91.027 63.1414 90.6359 62.9156C90.2448 62.6898 89.9277 62.8728 89.9278 63.3244C89.9278 63.7761 90.2448 64.3252 90.6359 64.5511Z" fill="white"/>
+<path pathLength="1" style="--i:18" id="icc-Vector_18" d="M71.0391 75.1252L90.6395 63.7382" stroke="white"/>
+<path pathLength="1" style="--i:19" id="icc-Vector_19" d="M21.3619 64.2257C21.4187 64.2584 21.4187 64.3647 21.3619 64.4632L19.4149 67.8353C19.3568 67.9359 19.2622 67.9888 19.206 67.952L18.0608 67.2028C18.0059 67.1668 18.0089 67.0589 18.0675 66.9616L18.3857 66.4333C18.4443 66.336 18.5363 66.2863 18.5913 66.3223L19.3256 66.8027L20.8477 64.1664C20.9045 64.0681 20.9965 64.0149 21.0534 64.0476L21.3619 64.2257Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<path pathLength="1" style="--i:20" id="icc-Vector_20" d="M64.785 86.1434L63.9462 85.6591C63.8783 85.6199 63.8783 85.4929 63.9462 85.3754L64.3148 84.7369C64.3827 84.6194 64.4929 84.5558 64.5607 84.5951L65.3781 85.0669L66.1271 83.7078C66.1927 83.5889 66.3027 83.521 66.3728 83.5562L66.7539 83.7469C66.824 83.7821 66.8279 83.9067 66.7623 84.0255L65.9928 85.4218L66.9213 85.958C66.9892 85.9971 66.9892 86.1242 66.9213 86.2418L66.5527 86.8802C66.4849 86.9978 66.3749 87.0613 66.307 87.0221L65.3995 86.4983L64.5667 88.0097C64.5013 88.1285 64.3913 88.1963 64.3209 88.1612L63.9399 87.9706C63.8698 87.9355 63.8661 87.8108 63.9315 87.6918L64.785 86.1434Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<clipPath id="icc-clip0_0_48">
+<rect width="140.444" height="116.46" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</div><div class="rule"></div><div class="num gt" data-cnt>2,500 clients</div><p>Using our solutions every day</p></div>
+    <div class="stat rv" style="--d:.1s"><div class="ic"><svg preserveAspectRatio="none" overflow="visible" class="asm" aria-hidden="true" style="display:block" width="87" height="87" viewBox="0 0 87 87" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icp-SVG">
+<g id="icp-Vector">
+</g>
+<path pathLength="1" style="--i:1" id="icp-Vector_2" d="M62.4812 12.3543L47.7261 20.8832C46.0451 21.8549 45.0098 23.6492 45.0098 25.5908V42.5251C45.0098 44.4556 46.0333 46.2412 47.6991 47.2169L62.4542 55.8596C64.1514 56.8538 66.2533 56.8538 67.9506 55.8596L82.7055 47.2169C84.3714 46.2412 85.395 44.4556 85.395 42.5251V25.5908C85.395 23.6492 84.3599 21.8549 82.6783 20.8832L67.9235 12.3543C66.2399 11.3811 64.1648 11.3811 62.4812 12.3543Z" fill="#6633EE" stroke="white"/>
+<path pathLength="1" style="--i:2" id="icp-Vector_3" d="M46 22.5L65.2014 34.2421L84.5 22.5" stroke-linecap="round" stroke-linejoin="bevel" stroke="#9470F3"/>
+<path pathLength="1" style="--i:3" id="icp-Vector_4" d="M65.2012 34.2222V56.6408" stroke-linecap="round" stroke="#9470F3"/>
+<path pathLength="1" style="--i:4" id="icp-Vector_5" d="M62.4812 12.3543L47.7261 20.8832C46.0451 21.8549 45.0098 23.6492 45.0098 25.5908V42.5251C45.0098 44.4556 46.0333 46.2412 47.6991 47.2169L62.4542 55.8596C64.1514 56.8538 66.2533 56.8538 67.9506 55.8596L82.7055 47.2169C84.3714 46.2412 85.395 44.4556 85.395 42.5251V25.5908C85.395 23.6492 84.3599 21.8549 82.6783 20.8832L67.9235 12.3543C66.2399 11.3811 64.1648 11.3811 62.4812 12.3543Z" stroke="white"/>
+<path pathLength="1" style="--i:5" id="icp-Vector_6" d="M19.5105 37.1864L4.7554 45.7154C3.07439 46.6871 2.03906 48.4814 2.03906 50.423V67.3573C2.03906 69.2877 3.0626 71.0732 4.72833 72.0492L19.4834 80.6921C21.1807 81.6858 23.2826 81.6858 24.9799 80.6921L39.7349 72.0492C41.4007 71.0732 42.4243 69.2877 42.4243 67.3573V50.423C42.4243 48.4814 41.3889 46.6871 39.7079 45.7154L24.9528 37.1864C23.2692 36.2132 21.1941 36.2132 19.5105 37.1864Z" fill="white" fill-opacity="0.1" stroke="white"/>
+<path pathLength="1" style="--i:6" id="icp-Vector_7" d="M2.74023 47.7518L22.2325 59.0737L41.7247 47.7518" stroke-linecap="round" stroke-linejoin="bevel" stroke="#767780"/>
+<path pathLength="1" style="--i:7" id="icp-Vector_8" d="M22.2324 59.0742V81.3676" stroke-linecap="round" stroke="#767780"/>
+<path pathLength="1" style="--i:8" id="icp-Vector_9" d="M55.1646 41.0694C55.7786 41.4239 56.2764 41.1366 56.2763 40.4275C56.2763 39.7185 55.7785 38.8563 55.1645 38.5018C54.5505 38.1473 54.0528 38.4346 54.0528 39.1437C54.0528 39.8527 54.5506 40.7149 55.1646 41.0694Z" fill="white"/>
+<path pathLength="1" style="--i:9" id="icp-Vector_10" d="M55.1642 39.786L41.918 47.4942" stroke="white"/>
+<path pathLength="1" style="--i:10" id="icp-Vector_11" d="M19.5105 37.1864L4.7554 45.7154C3.07439 46.6871 2.03906 48.4814 2.03906 50.423V67.3573C2.03906 69.2877 3.0626 71.0732 4.72833 72.0492L19.4834 80.6921C21.1807 81.6858 23.2826 81.6858 24.9799 80.6921L39.7349 72.0492C41.4007 71.0732 42.4243 69.2877 42.4243 67.3573V50.423C42.4243 48.4814 41.3889 46.6871 39.7079 45.7154L24.9528 37.1864C23.2692 36.2132 21.1941 36.2132 19.5105 37.1864Z" stroke="white"/>
+</g>
+</svg>
+</div><div class="rule"></div><div class="num gt" data-cnt>25 people, 11 years</div><p>An experienced team that has been developing ecommerce and ERP solutions for years</p></div>
+    <div class="stat rv" style="--d:.2s"><div class="ic"><svg preserveAspectRatio="none" overflow="visible" class="asm" aria-hidden="true" style="display:block" width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icu-SVG">
+<g id="icu-Vector">
+</g>
+<g id="icu-Group2147230813">
+<path pathLength="1" style="--i:1" id="icu-Vector_2" d="M22.0298 4.50928L17.8631 6.93525C16.7096 7.60693 16 8.84112 16 10.176V51.9579C16 53.2927 16.7096 54.5269 17.8631 55.1986L53.6965 76.0619C54.8628 76.7413 56.3039 76.7413 57.4702 76.0619L61.6369 73.6363C62.7906 72.9644 63.5 71.7301 63.5 70.3957V28.6135C63.5 27.2786 62.7906 26.0444 61.6369 25.3727L25.8035 4.50928C24.6372 3.83024 23.1961 3.83024 22.0298 4.50928Z" fill="white" fill-opacity="0.1" stroke="white"/>
+<path pathLength="1" style="--i:2" id="icu-Vector_3" d="M22.8297 22.1721L20.843 23.3201C20.1666 23.711 19.75 24.433 19.75 25.2142V50.6433C19.75 51.4188 20.1606 52.1363 20.8292 52.5292L42.4771 65.25C43.1717 65.6581 44.0346 65.6518 44.7229 65.2325L46.8209 63.9556C47.4752 63.5568 47.8734 62.8456 47.8709 62.0797L47.7864 36.648C47.7838 35.8711 47.3693 35.1538 46.6975 34.7636L25.0229 22.1746C24.3451 21.7809 23.5084 21.78 22.8297 22.1721Z" fill="#6633EE" stroke="white"/>
+<path pathLength="1" style="--i:3" id="icu-Vector_4" opacity="0.4" d="M55.375 30.9117V76.5367" stroke-linecap="round" stroke="white"/>
+<path pathLength="1" style="--i:4" id="icu-Vector_5" opacity="0.4" d="M43.5 37.7867V65.2867" stroke-linecap="round" stroke="white"/>
+<path pathLength="1" style="--i:5" id="icu-Vector_6" opacity="0.4" d="M16.625 8.41174L55.3974 30.9117L62.875 26.5777" stroke-linecap="round" stroke-linejoin="bevel" stroke="white"/>
+<path pathLength="1" style="--i:6" id="icu-Vector_7" opacity="0.4" d="M20.375 24.6617L43.6184 37.7867L47.25 35.6812" stroke-linecap="round" stroke-linejoin="bevel" stroke="white"/>
+</g>
+</g>
+</svg>
+</div><div class="rule"></div><div class="num gt" data-cnt>99.99% uptime</div><p>Is our standard for SellRocket and SellIntegro platform availability</p></div>
+    <div class="stat rv" style="--d:.3s"><div class="ic"><svg preserveAspectRatio="none" overflow="visible" class="asm" aria-hidden="true" style="display:block" width="66" height="66" viewBox="0 0 66 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icd-Group2147230814">
+<g id="icd-Vector">
+</g>
+<path pathLength="1" style="--i:1" id="icd-Vector_2" d="M29.2817 5.19341L10.8168 15.8987C8.58969 17.1899 7.21875 19.5694 7.21875 22.1438V43.4358C7.21875 45.9953 8.57407 48.3634 10.7809 49.6599L29.2457 60.5081C31.5031 61.8342 34.3016 61.8342 36.559 60.5081L55.0239 49.6599C57.2308 48.3634 58.5858 45.9953 58.5858 43.4358V22.1438C58.5858 19.5694 57.2148 17.1899 54.9878 15.8987L36.523 5.19341C34.2838 3.89517 31.5209 3.89517 29.2817 5.19341Z" fill="white" fill-opacity="0.1" stroke="white"/>
+<path pathLength="1" style="--i:2" id="icd-Vector_3" d="M30.4395 14.4805L17.2755 22.0897C16.0003 22.8268 15.2148 24.188 15.2148 25.661V40.7705C15.2148 42.235 15.9913 43.5897 17.255 44.3298L30.419 52.0403C31.7065 52.7946 33.3011 52.7946 34.5887 52.0403L47.7526 44.3298C49.0163 43.5897 49.7928 42.235 49.7928 40.7705V25.661C49.7928 24.188 49.0074 22.8268 47.7321 22.0897L34.5682 14.4805C33.291 13.7422 31.7167 13.7422 30.4395 14.4805Z" fill="#6633EE" stroke="white"/>
+<path pathLength="1" style="--i:3" id="icd-Vector_4" d="M8.18555 18.7251L32.7303 33.0321L57.4386 18.546" stroke-linecap="round" stroke-linejoin="bevel" stroke="white" stroke-opacity="0.4"/>
+<path pathLength="1" style="--i:4" id="icd-Vector_5" d="M32.8105 33.0323V61.5219" stroke-linecap="round" stroke="url(#icd-paint0_linear_0_4)" stroke-opacity="0.4"/>
+<path pathLength="1" style="--i:5" id="icd-Vector_6" d="M29.2817 5.19341L10.8168 15.8987C8.58969 17.1899 7.21875 19.5694 7.21875 22.1438V43.4358C7.21875 45.9953 8.57407 48.3634 10.7809 49.6599L29.2457 60.5081C31.5031 61.8342 34.3016 61.8342 36.559 60.5081L55.0239 49.6599C57.2308 48.3634 58.5858 45.9953 58.5858 43.4358V22.1438C58.5858 19.5694 57.2148 17.1899 54.9878 15.8987L36.523 5.19341C34.2838 3.89517 31.5209 3.89517 29.2817 5.19341Z" stroke="white"/>
+</g>
+<defs>
+<linearGradient id="icd-paint0_linear_0_4" x1="33.3105" y1="33.0323" x2="33.3105" y2="61.5219" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#565760"/>
+</linearGradient>
+</defs>
+</svg>
+</div><div class="rule"></div><div class="num gt" data-cnt>365 days a year</div><p>Business support available daily</p></div>
   </div>
 </section>
 
@@ -458,7 +579,12 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
       <button class="tab" role="tab" aria-selected="false" data-i="3">AI Ready</button>
     </div>
     <div class="screen rv-s" style="--d:.1s">
-      <div class="shot"><img src="a/dash.webp" alt="SellRocket automations screen" width="1114" height="678" loading="lazy"></div>
+      <div class="shot">
+        <img class="on" src="a/t_auto.webp" alt="SellRocket automations screen" width="1800" height="1322" loading="lazy">
+        <img src="a/t_orders.webp" alt="SellRocket order list with sales channels" width="2000" height="1599" loading="lazy">
+        <img src="a/t_order.webp" alt="SellRocket order details" width="1800" height="1041" loading="lazy">
+        <img class="ai" src="a/t_orders.webp" alt="SellRocket order data and filters" width="2000" height="1599" loading="lazy">
+      </div>
       <div class="cap" aria-live="polite">
         <h3 class="gt">Automate</h3>
         <p>Handle more orders without needing to scale your team proportionally.<br>Automate your company's statuses, shipments, documents, notifications, and processes.</p>
@@ -478,20 +604,20 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
       </div>
       <a class="btn rv" style="--d:.22s" href="#demo">Book a demo<span class="ar"><img src="a/arrow.svg" alt=""><img src="a/arrow.svg" alt=""></span></a>
     </div>
-    <div class="acc rv" style="--d:.12s">
-      <div class="it open">
+    <div class="acc">
+      <div class="it open rv" style="--d:0.08s">
         <button class="q" aria-expanded="true"><span><img src="a/acc1.svg" alt="">We handle the migration</span><svg width="20" height="20"><use href="#chev"/></svg></button>
         <div class="a"><div><p>You don't have to migrate your configuration yourself. A SellRocket implementation specialist or a trusted Partner will transfer your integrations, settings, and even custom scripts and plugins—with zero downtime for your order fulfillment.</p></div></div>
       </div>
-      <div class="it">
+      <div class="it rv" style="--d:0.16s">
         <button class="q" aria-expanded="false"><span><img src="a/acc2.svg" alt="">Your existing solutions keep working</span><svg width="20" height="20"><use href="#chev"/></svg></button>
         <div class="a"><div><p>Marketplaces, couriers, warehouse tools and custom scripts you rely on today stay connected, so your team keeps working the way it already does.</p></div></div>
       </div>
-      <div class="it">
+      <div class="it rv" style="--d:0.24s">
         <button class="q" aria-expanded="false"><span><img src="a/acc3.svg" alt="">Limitless automation</span><svg width="20" height="20"><use href="#chev"/></svg></button>
         <div class="a"><div><p>Build rules for statuses, shipments, documents and notifications without limits on scenarios, and let routine order work run on its own.</p></div></div>
       </div>
-      <div class="it">
+      <div class="it rv" style="--d:0.32s">
         <button class="q" aria-expanded="false"><span><img src="a/acc4.svg" alt="">You know us better than you think</span><svg width="20" height="20"><use href="#chev"/></svg></button>
         <div class="a"><div><p>SellRocket is built by the SellIntegro team, the people behind e-commerce systems that thousands of online sellers have used for over a decade.</p></div></div>
       </div>
@@ -502,12 +628,12 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
 <!-- 6 · quote band -->
 <section class="sec band" aria-label="What companies say">
   <div class="in">
-    <div class="slide">
+    <div class="slide rv">
       <div class="brand"><img src="a/rea.svg" alt="Rea" width="142" height="40"></div>
       <blockquote>We were looking for an <span>alternative to optimize operational </span><b>costs, but at</b> our scale, avoiding downtime was critical. <b>The SellRocket team</b> completed the migration from <b>Base in just two weeks.</b></blockquote>
     </div>
-    <p class="who">What companies that have already made the switch are saying</p>
-    <div class="nav-ar">
+    <p class="who rv" style="--d:.15s">What companies that have already made the switch are saying</p>
+    <div class="nav-ar rv" style="--d:.25s">
       <button class="pv" aria-label="Previous"><svg width="16" height="18" style="transform:scaleX(-1)"><use href="#ar"/></svg></button>
       <button class="nx" aria-label="Next"><svg width="16" height="18"><use href="#ar"/></svg></button>
     </div>
@@ -567,20 +693,22 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
   </div>
   <div class="cards">
     <article class="tc rv" style="--d:0s">
+      <img class="bgimg" src="a/lake.webp" alt="" loading="lazy">
       <div><img class="qi" src="a/quote66.svg" alt="" width="66" height="66"><p>The main reason for our decision to switch systems was the need to optimize the costs of managing our marketplace channels. We wanted to migrate our processes efficiently before the end of the billing period. The SellRocket team approached the project with high professionalism and completed the entire implementation in just 14 days</p></div>
       <div class="by"><div><b>Adam Opas</b><small>AlpiMeble</small></div></div>
     </article>
     <article class="tc rv" style="--d:.1s">
+      <img class="bgimg" src="a/lake.webp" alt="" loading="lazy">
       <div><img class="qi" src="a/quote66.svg" alt="" width="66" height="66"><p>We migrated to SellRocket before it became trendy. The decision wasn't easy because it had only just started to gain public visibility. We have now been working with it for a year and a half. There was fear at the beginning, but the migration went smoothly; additionally, we had to migrate our WMS and integrator in the background.</p></div>
       <div class="by"><div><b>Dominik Przybylski</b><small>Happy Puppies</small></div></div>
     </article>
-    <article class="tc hl rv" style="--d:.2s">
+    <article class="tc rv" style="--d:.2s">
       <img class="bgimg" src="a/lake.webp" alt="" loading="lazy">
       <div><img class="qi" src="a/quote66.svg" alt="" width="66" height="66"><p>The instability of our previous system and hidden costs for basic warehouse functions were blocking our growth. We also had a highly fragmented infrastructure, with a completely isolated B2B department in our ERP system. SellRocket built our logic from scratch in 60 days, combining retail sales and reverse flow for wholesale orders in one place.</p></div>
       <div class="by"><div class="ava"><img src="a/avatar.webp" alt="" width="48" height="48"></div><div><b>Julia Grzywacz</b><small>Biodio</small></div></div>
     </article>
   </div>
-  <div class="nav-ar">
+  <div class="nav-ar rv">
     <button class="pv" aria-label="Previous"><svg width="16" height="18" style="transform:scaleX(-1)"><use href="#ar"/></svg></button>
     <button class="nx" aria-label="Next"><svg width="16" height="18"><use href="#ar"/></svg></button>
   </div>
@@ -598,32 +726,43 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
       <a class="btn rv" style="--d:.2s" href="#demo">Book a demo<span class="ar"><img src="a/arrow.svg" alt=""><img src="a/arrow.svg" alt=""></span></a>
     </div>
   </div>
-  <div class="apps rv-s"><img src="a/apps.webp" alt="SellRocket order details screens" width="1512" height="822" loading="lazy"></div>
+  <div class="apps rv-s" aria-roledescription="carousel" aria-label="SellRocket screens">
+    <figure class="sl" data-p="c"><img src="a/t_order.webp" alt="Order details" width="1800" height="1041" loading="lazy"></figure>
+    <figure class="sl" data-p="r"><img src="a/t_orders.webp" alt="Order list" width="2000" height="1599" loading="lazy"></figure>
+    <figure class="sl" data-p="l"><img src="a/t_auto.webp" alt="Automations" width="1800" height="1322" loading="lazy"></figure>
+  </div>
+  <div class="apps-ui rv" style="--d:.2s">
+    <div class="dots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
+    <div class="nav-ar">
+      <button class="pv" aria-label="Previous screen"><svg width="16" height="18" style="transform:scaleX(-1)"><use href="#ar"/></svg></button>
+      <button class="nx" aria-label="Next screen"><svg width="16" height="18"><use href="#ar"/></svg></button>
+    </div>
+  </div>
 </section>
 
 <!-- 11 · FAQ -->
 <section class="sec faq" id="faq">
   <div class="in">
     <h2 class="h2 gt rv">Frequently asked <em>questions</em></h2>
-    <div class="list rv" style="--d:.1s">
-      <div class="fq open"><button class="q" aria-expanded="true">How much does SellRocket cost?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>The price depends solely on the number of orders processed in the system – check the pricing tab.</p></div></div></div>
-      <div class="fq"><button class="q" aria-expanded="false">Is migrating to SellRocket complicated?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>No. An implementation specialist or a trusted Partner moves your integrations, settings and scripts for you, without stopping order fulfillment.</p></div></div></div>
-      <div class="fq"><button class="q" aria-expanded="false">How long does migration to SellRocket take?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Most migrations take from two to a few weeks, depending on the number of sales channels and custom processes.</p></div></div></div>
-      <div class="fq"><button class="q" aria-expanded="false">Does SellRocket work with sellintegro.pl integrations?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Yes. SellRocket is built by the SellIntegro team, so its integrations work together.</p></div></div></div>
-      <div class="fq"><button class="q" aria-expanded="false">Does SellRocket have an API?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Yes, an API is available for connecting your own tools and services.</p></div></div></div>
-      <div class="fq"><button class="q" aria-expanded="false">Can I customize the system to my needs?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Yes. Statuses, automations, documents and integrations can be configured for the way your company works.</p></div></div></div>
-      <div class="fq"><button class="q" aria-expanded="false">What is the system update process like?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Updates are released continuously and installed automatically, with no downtime on your side.</p></div></div></div>
+    <div class="list">
+      <div class="fq open rv" style="--d:0.06s"><button class="q" aria-expanded="true">How much does SellRocket cost?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>The price depends solely on the number of orders processed in the system – check the pricing tab.</p></div></div></div>
+      <div class="fq rv" style="--d:0.12s"><button class="q" aria-expanded="false">Is migrating to SellRocket complicated?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>No. An implementation specialist or a trusted Partner moves your integrations, settings and scripts for you, without stopping order fulfillment.</p></div></div></div>
+      <div class="fq rv" style="--d:0.18s"><button class="q" aria-expanded="false">How long does migration to SellRocket take?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Most migrations take from two to a few weeks, depending on the number of sales channels and custom processes.</p></div></div></div>
+      <div class="fq rv" style="--d:0.24s"><button class="q" aria-expanded="false">Does SellRocket work with sellintegro.pl integrations?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Yes. SellRocket is built by the SellIntegro team, so its integrations work together.</p></div></div></div>
+      <div class="fq rv" style="--d:0.30s"><button class="q" aria-expanded="false">Does SellRocket have an API?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Yes, an API is available for connecting your own tools and services.</p></div></div></div>
+      <div class="fq rv" style="--d:0.36s"><button class="q" aria-expanded="false">Can I customize the system to my needs?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Yes. Statuses, automations, documents and integrations can be configured for the way your company works.</p></div></div></div>
+      <div class="fq rv" style="--d:0.42s"><button class="q" aria-expanded="false">What is the system update process like?<svg width="16" height="16"><use href="#chev"/></svg></button><div class="a"><div><p>Updates are released continuously and installed automatically, with no downtime on your side.</p></div></div></div>
     </div>
   </div>
 </section>
 
 <!-- 12 · footer -->
 <footer class="foot">
-  <div class="fcard">
+  <div class="fcard rv-s">
     <img class="land" src="a/land.webp" alt="" loading="lazy">
     <span class="glow"></span>
     <div class="in">
-      <div class="l">
+      <div class="l rv" style="--d:.2s">
         <a class="flogo" href="#top" aria-label="SellRocket"><img class="m" src="a/flogo_mark.svg" alt=""><img class="t" src="a/flogo_text.svg" alt=""></a>
         <div>
           <p class="tag">SellRocket OMS since 2023 - made<br>with lots of ♥ to eCommerce by SellIntegro™</p>
@@ -633,17 +772,17 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
         </div>
       </div>
       <div class="cols">
-        <div class="col"><p class="lbl">SellRocket</p><ul>
+        <div class="col rv" style="--d:0.27s"><p class="lbl">SellRocket</p><ul>
           <li><a href="#demo"><span>Get Started 🚀</span><span>Get Started 🚀</span></a></li>
           <li><a href="#processes"><span>Features</span><span>Features</span></a></li>
           <li><a href="#integrations"><span>Integrations</span><span>Integrations</span></a></li>
           <li><a href="#faq"><span>FAQ</span><span>FAQ</span></a></li>
           <li><a href="#stories"><span>Blog</span><span>Blog</span></a></li></ul></div>
-        <div class="col"><p class="lbl">Quick links</p><ul>
+        <div class="col rv" style="--d:0.34s"><p class="lbl">Quick links</p><ul>
           <li><a href="#powered"><span>Partnership</span><span>Partnership</span></a></li>
           <li><a href="#demo"><span>Contact</span><span>Contact</span></a></li></ul></div>
-        <div class="col"><p class="lbl">Address</p><address>Sellintegro Sp. z o.o.,<br>ul. Stanisławowska 47<br>54-611 Wrocław</address></div>
-        <div class="col"><div class="kv"><p class="lbl">REGON</p><p class="col-v" style="font:500 16px/22.4px var(--sans);letter-spacing:-.5px">362430332</p></div><div class="kv"><p class="lbl">NIP</p><p style="font:500 16px/22.4px var(--sans);letter-spacing:-.5px">8971813098</p></div></div>
+        <div class="col rv" style="--d:0.41s"><p class="lbl">Address</p><address>Sellintegro Sp. z o.o.,<br>ul. Stanisławowska 47<br>54-611 Wrocław</address></div>
+        <div class="col rv" style="--d:0.48s"><div class="kv"><p class="lbl">REGON</p><p class="col-v" style="font:500 16px/22.4px var(--sans);letter-spacing:-.5px">362430332</p></div><div class="kv"><p class="lbl">NIP</p><p style="font:500 16px/22.4px var(--sans);letter-spacing:-.5px">8971813098</p></div></div>
       </div>
     </div>
   </div>
@@ -667,10 +806,16 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.rv,.rv-s,.stat').forEach(function(el){io.observe(el)});
 
-  /* count-up for 2,500 */
-  var cnt=document.querySelector('[data-count]');
-  if(cnt&&mo){var io2=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io2.disconnect();var t0=performance.now(),N=+cnt.dataset.count;
-    (function f(t){var p=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-p,3);cnt.textContent=Math.round(N*e).toLocaleString('en-US')+' clients';if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.6});io2.observe(cnt);}
+  /* count-up for every stat number */
+  var nums=[].slice.call(document.querySelectorAll('[data-cnt]'));
+  nums.forEach(function(el){var src=el.textContent;el.dataset.src=src;
+    if(!mo)return;
+    var io2=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io2.disconnect();var t0=performance.now()+250;
+      (function f(t){var p=Math.max(0,Math.min(1,(t-t0)/1800)),e=1-Math.pow(1-p,4);
+        el.textContent=src.replace(/\d[\d,]*(\.\d+)?/g,function(m,dec){var n=parseFloat(m.replace(/,/g,'')),d=dec?dec.length-1:0,v=(n*e).toFixed(d);
+          if(m.indexOf(',')>-1)v=Number(v).toLocaleString('en-US');return v});
+        if(p<1)requestAnimationFrame(f);else el.textContent=src})(performance.now())},{threshold:.6});io2.observe(el);
+    el.textContent=src.replace(/\d[\d,]*(\.\d+)?/g,function(m,dec){return dec?(0).toFixed(dec.length-1):'0'})});
 
   /* tabs */
   var TABS=[
@@ -679,10 +824,11 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
     ['Scale','Grow sales across new channels and countries without rebuilding your processes.<br>The platform keeps up as order volume rises.'],
     ['AI Ready','Prepare your operations for AI-assisted work.<br>Clean, connected order data is ready for the tools you choose next.']
   ];
-  var tabs=[].slice.call(document.querySelectorAll('.tab')),cap=document.querySelector('.screen .cap'),shot=document.querySelector('.screen .shot'),ti=0,timer=null,tabWrap=document.querySelector('.tabs');
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),cap=document.querySelector('.screen .cap'),shots=[].slice.call(document.querySelectorAll('.screen .shot img')),ti=0,timer=null,tabWrap=document.querySelector('.tabs');
   function setTab(i,user){if(i===ti&&!user)return;ti=i;tabs.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
-    cap.classList.add('sw');shot.classList.add('sw');
-    setTimeout(function(){cap.querySelector('h3').textContent=TABS[i][0];cap.querySelector('p').innerHTML=TABS[i][1];cap.classList.remove('sw');shot.classList.remove('sw')},320);
+    cap.classList.add('sw');
+    shots.forEach(function(im,k){im.classList.toggle('on',k===i)});
+    setTimeout(function(){cap.querySelector('h3').textContent=TABS[i][0];cap.querySelector('p').innerHTML=TABS[i][1];cap.classList.remove('sw')},320);
     restart();}
   function restart(){clearTimeout(timer);if(!mo)return;timer=setTimeout(function(){setTab((ti+1)%4)},5000)}
   tabs.forEach(function(t,k){t.addEventListener('click',function(){tabWrap.classList.remove('paused');setTab(k,true)})});
@@ -713,11 +859,27 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
   var g=document.querySelector('.integ .grid'),gl=g.querySelector('.glow');
   g.addEventListener('pointermove',function(e){var r=g.getBoundingClientRect(),z=r.width/g.offsetWidth;gl.style.left=((e.clientX-r.left)/z)+'px';gl.style.top=((e.clientY-r.top)/z)+'px'});
 
-  /* customers: arrows move the highlight between cards */
-  var cards=[].slice.call(document.querySelectorAll('.tc'));
-  function nudge(d){cards.forEach(function(c){c.animate([{transform:'translateX(0)'},{transform:'translateX('+(d*-14)+'px)'},{transform:'translateX(0)'}],{duration:520,easing:'cubic-bezier(.22,.8,.24,1)'})})}
-  document.querySelector('.cust .pv').addEventListener('click',function(){nudge(-1)});
-  document.querySelector('.cust .nx').addEventListener('click',function(){nudge(1)});
+  /* customers: static cards; hover (or arrows) opens the highlighted look */
+  var cards=[].slice.call(document.querySelectorAll('.tc')),cw=document.querySelector('.cards'),ca=-1;
+  function act(i){ca=i;cards.forEach(function(c,k){c.classList.toggle('act',k===i)})}
+  cards.forEach(function(c,k){c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')act(k)})});
+  cw.addEventListener('pointerleave',function(){act(-1)});
+  document.querySelector('.cust .pv').addEventListener('click',function(){act(ca<=0?cards.length-1:ca-1)});
+  document.querySelector('.cust .nx').addEventListener('click',function(){act((ca+1)%cards.length)});
+
+  /* dashboards carousel */
+  var ap=document.querySelector('.apps'),sls=[].slice.call(ap.querySelectorAll('.sl')),dots=[].slice.call(document.querySelectorAll('.apps-ui .dots button')),ci=0,ct=null,N=sls.length;
+  function goC(i){ci=(i+N)%N;sls.forEach(function(sl,k){var d=(k-ci+N)%N;sl.dataset.p=d===0?'c':(d===1?'r':'l');sl.setAttribute('aria-hidden',d!==0)});
+    dots.forEach(function(dt,k){dt.classList.remove('on');void dt.offsetWidth;dt.classList.toggle('on',k===ci)});autoC()}
+  function autoC(){clearTimeout(ct);if(mo)ct=setTimeout(function(){goC(ci+1)},5000)}
+  sls.forEach(function(sl,k){sl.addEventListener('click',function(){if(sl.dataset.p!=='c')goC(k)})});
+  dots.forEach(function(dt,k){dt.addEventListener('click',function(){goC(k)})});
+  document.querySelector('.apps-ui .pv').addEventListener('click',function(){goC(ci-1)});
+  document.querySelector('.apps-ui .nx').addEventListener('click',function(){goC(ci+1)});
+  var sx=null;ap.addEventListener('pointerdown',function(e){sx=e.clientX});
+  ap.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)goC(ci+(dx<0?1:-1))});
+  new IntersectionObserver(function(es){if(es[0].isIntersecting)autoC();else clearTimeout(ct)}).observe(ap);
+  goC(0);
   document.querySelectorAll('.case .nav-ar button').forEach(function(b,k){b.addEventListener('click',function(){st.animate([{opacity:1},{opacity:.55},{opacity:1}],{duration:500})})});
 
   /* hero: gentle depth on scroll */
