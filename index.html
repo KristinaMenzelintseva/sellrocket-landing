@@ -287,7 +287,9 @@ html.mo .tc.rv{transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(
 .apps .sl[data-p="c"]{transform:translate3d(0,0,0) scale(1);z-index:2;cursor:default}
 .apps .sl[data-p="l"]{transform:translate3d(-97%,0,0) scale(.8575);opacity:.45;filter:brightness(.6);z-index:1}
 .apps .sl[data-p="r"]{transform:translate3d(97%,0,0) scale(.8575);opacity:.45;filter:brightness(.6);z-index:1}
-.apps .sl.jmp{transition:none;opacity:0}
+.apps .sl[data-p="ll"]{transform:translate3d(-194%,0,0) scale(.8575);opacity:.45;filter:brightness(.6);z-index:0}
+.apps .sl[data-p="rr"],.apps .sl[data-p="h"]{transform:translate3d(194%,0,0) scale(.8575);opacity:.45;filter:brightness(.6);z-index:0}
+.apps .sl.jmp{transition:none}
 .apps .sl[data-p="l"]:hover,.apps .sl[data-p="r"]:hover{opacity:.7;filter:brightness(.8)}
 
 /* ---------- 11 · FAQ ---------- */
@@ -753,9 +755,12 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
     </div>
   </div>
   <div class="apps rv-s" aria-roledescription="carousel" aria-label="SellRocket screens">
-    <figure class="sl" data-p="c"><img src="a/c_order.webp?v=5" alt="Order details" width="2292" height="1326" loading="lazy"></figure>
-    <figure class="sl" data-p="r"><img src="a/c_orders.webp?v=5" alt="Order list" width="2292" height="1326" loading="lazy"></figure>
-    <figure class="sl" data-p="l"><img src="a/c_auto.webp?v=5" alt="Automations" width="2292" height="1326" loading="lazy"></figure>
+    <figure class="sl"><img src="a/c_order.webp?v=5" alt="Order details" width="2292" height="1326" loading="lazy"></figure>
+    <figure class="sl"><img src="a/c_orders.webp?v=5" alt="Order list" width="2292" height="1326" loading="lazy"></figure>
+    <figure class="sl"><img src="a/c_auto.webp?v=5" alt="Automations" width="2292" height="1326" loading="lazy"></figure>
+    <figure class="sl"><img src="a/c_order.webp?v=5" alt="" width="2292" height="1326" loading="lazy"></figure>
+    <figure class="sl"><img src="a/c_orders.webp?v=5" alt="" width="2292" height="1326" loading="lazy"></figure>
+    <figure class="sl"><img src="a/c_auto.webp?v=5" alt="" width="2292" height="1326" loading="lazy"></figure>
   </div>
 
 </section>
@@ -891,8 +896,11 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
 
   /* dashboards carousel */
   var ap=document.querySelector('.apps'),sls=[].slice.call(ap.querySelectorAll('.sl')),ci=0,ct=null,N=sls.length;
-  function goC(i){ci=(i+N)%N;var wr=[];sls.forEach(function(sl,k){var d=(k-ci+N)%N,np=d===0?'c':(d===1?'r':'l'),op=sl.dataset.p;if(op&&((op==='l'&&np==='r')||(op==='r'&&np==='l'))){sl.classList.add('jmp');wr.push(sl)}sl.dataset.p=np;sl.setAttribute('aria-hidden',d!==0)});
-    if(wr.length){void ap.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){wr.forEach(function(sl){sl.classList.remove('jmp')})})})}autoC()}
+  var PS=['c','r','rr','h','ll','l'],OFF={rr:1,h:1,ll:1};
+  function goC(i){ci=(i+N)%N;var jm=[];sls.forEach(function(sl,k){var np=PS[(k-ci+N)%N],op=sl.dataset.p;
+      if(op&&OFF[op]&&OFF[np]&&(op==='ll')!==(np==='ll')){sl.classList.add('jmp');jm.push(sl)}
+      sl.dataset.p=np;sl.setAttribute('aria-hidden',np!=='c')});
+    if(jm.length){void ap.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){jm.forEach(function(sl){sl.classList.remove('jmp')})})})}autoC()}
   function autoC(){clearTimeout(ct);if(mo&&!hov)ct=setTimeout(function(){goC(ci+1)},2500)}
   var hov=false;ap.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hov=true;clearTimeout(ct)}});ap.addEventListener('pointerleave',function(){hov=false;autoC()});
   sls.forEach(function(sl,k){sl.addEventListener('click',function(){if(sl.dataset.p!=='c')goC(k)})});
