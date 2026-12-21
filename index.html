@@ -88,7 +88,7 @@ html.mo .rv-s.vis{opacity:1;transform:none}
 html.mo .hcard .bg{animation:heroIn 1.8s var(--ease) both}
 html.mo .fcard .land{transform:scale(1.08);transition:transform 2.4s var(--ease)}
 html.mo .fcard.vis .land{transform:none}
-html.mo .apps.vis .sl[data-p="c"]{animation:popIn 1.3s var(--ease) both .15s}
+html.mo .apps.vis:not(.run) .sl[data-p="c"]{animation:popIn 1.3s var(--ease) both .15s}
 @keyframes popIn{from{transform:translateY(60px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 @keyframes heroIn{from{opacity:0;filter:brightness(.6)}to{opacity:1;filter:none}}
 html.mo .hcard h1 .ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
@@ -281,12 +281,13 @@ html.mo .tc.rv{transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(
 .alt2 .top .r .lead{line-height:28px}
 .apps{margin:160px auto 0;width:1512px;height:822px;position:relative;border-radius:32px;overflow:hidden;touch-action:pan-y;
   background:radial-gradient(120% 120% at 50% 100%,rgba(102,51,238,0) 40%,#6633ee 70%,#fff 100%),#020415}
-.apps .sl{position:absolute;margin:0;border-radius:20px;overflow:hidden;background:#03061e;cursor:pointer;
-  transition:left .45s var(--ease),top .45s var(--ease),width .45s var(--ease),height .45s var(--ease),opacity .45s var(--ease),filter .45s var(--ease)}
+.apps .sl{position:absolute;margin:0;border-radius:20px;overflow:hidden;background:#03061e;cursor:pointer;left:12.1%;top:9.7%;width:75.8%;height:80.7%;transform-origin:50% 50%;will-change:transform,opacity;backface-visibility:hidden;
+  transition:transform 1s cubic-bezier(.65,0,.35,1),opacity 1s cubic-bezier(.65,0,.35,1),filter 1s cubic-bezier(.65,0,.35,1)}
 .apps .sl img{width:100%;height:100%;object-fit:cover;object-position:left top;pointer-events:none}
-.apps .sl[data-p="c"]{left:12.1%;top:9.7%;width:75.8%;height:80.7%;z-index:2;cursor:default}
-.apps .sl[data-p="l"]{left:-56%;top:15.5%;width:65%;height:69.2%;opacity:.45;filter:brightness(.6);z-index:1}
-.apps .sl[data-p="r"]{left:91%;top:15.5%;width:65%;height:69.2%;opacity:.45;filter:brightness(.6);z-index:1}
+.apps .sl[data-p="c"]{transform:translate3d(0,0,0) scale(1);z-index:2;cursor:default}
+.apps .sl[data-p="l"]{transform:translate3d(-97%,0,0) scale(.8575);opacity:.45;filter:brightness(.6);z-index:1}
+.apps .sl[data-p="r"]{transform:translate3d(97%,0,0) scale(.8575);opacity:.45;filter:brightness(.6);z-index:1}
+.apps .sl.jmp{transition:none;opacity:0}
 .apps .sl[data-p="l"]:hover,.apps .sl[data-p="r"]:hover{opacity:.7;filter:brightness(.8)}
 
 /* ---------- 11 · FAQ ---------- */
@@ -890,13 +891,14 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
 
   /* dashboards carousel */
   var ap=document.querySelector('.apps'),sls=[].slice.call(ap.querySelectorAll('.sl')),ci=0,ct=null,N=sls.length;
-  function goC(i){ci=(i+N)%N;sls.forEach(function(sl,k){var d=(k-ci+N)%N;sl.dataset.p=d===0?'c':(d===1?'r':'l');sl.setAttribute('aria-hidden',d!==0)});autoC()}
-  function autoC(){clearTimeout(ct);if(mo&&!hov)ct=setTimeout(function(){goC(ci+1)},500)}
+  function goC(i){ci=(i+N)%N;var wr=[];sls.forEach(function(sl,k){var d=(k-ci+N)%N,np=d===0?'c':(d===1?'r':'l'),op=sl.dataset.p;if(op&&((op==='l'&&np==='r')||(op==='r'&&np==='l'))){sl.classList.add('jmp');wr.push(sl)}sl.dataset.p=np;sl.setAttribute('aria-hidden',d!==0)});
+    if(wr.length){void ap.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){wr.forEach(function(sl){sl.classList.remove('jmp')})})})}autoC()}
+  function autoC(){clearTimeout(ct);if(mo&&!hov)ct=setTimeout(function(){goC(ci+1)},2500)}
   var hov=false;ap.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hov=true;clearTimeout(ct)}});ap.addEventListener('pointerleave',function(){hov=false;autoC()});
   sls.forEach(function(sl,k){sl.addEventListener('click',function(){if(sl.dataset.p!=='c')goC(k)})});
   var sx=null;ap.addEventListener('pointerdown',function(e){sx=e.clientX});
   ap.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)goC(ci+(dx<0?1:-1))});
-  new IntersectionObserver(function(es){if(es[0].isIntersecting)autoC();else clearTimeout(ct)}).observe(ap);
+  new IntersectionObserver(function(es){if(es[0].isIntersecting){autoC();if(!ap.classList.contains('run'))setTimeout(function(){ap.classList.add('run')},1600)}else clearTimeout(ct)}).observe(ap);
   goC(0);
   document.querySelectorAll('.case .nav-ar button').forEach(function(b,k){b.addEventListener('click',function(){st.animate([{opacity:1},{opacity:.55},{opacity:1}],{duration:500})})});
 
