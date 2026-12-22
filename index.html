@@ -71,7 +71,8 @@ html.mo .rv-s.vis{opacity:1;transform:none}
 .nav .links a{position:relative;opacity:.92;transition:opacity .3s}
 .nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav .links a:hover{opacity:1}
-.nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .links a:hover::after,.nav .links a.on::after{transform:scaleX(1);transform-origin:left}
+.nav .links a.on{opacity:1}
 .nav .right{display:flex;align-items:center}
 .nav .lang{display:flex;gap:8px;align-items:center;padding:7px 16px;min-height:34px}
 .nav .lang img{width:14px;height:14px}
@@ -481,8 +482,8 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
       <a href="#integrations">Integrations</a>
       <a href="#processes">Processes</a>
       <a href="#stories">Customer Stories</a>
-      <a href="#faq">Pricing</a>
-      <a href="#powered">Partnership</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#partnership">Partnership</a>
       <a href="#powered">About us</a>
     </nav>
     <div class="right">
@@ -642,7 +643,7 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
 </div>
 
 <!-- 5 · alternative + accordion -->
-<section class="sec alt">
+<section class="sec alt" id="partnership">
   <div class="in">
     <div class="l">
       <div class="hd">
@@ -763,7 +764,7 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
 </section>
 
 <!-- 10 · alternative 2 -->
-<section class="sec alt2">
+<section class="sec alt2" id="pricing">
   <div class="top">
     <div class="l">
       <span class="badge rv">An alternative to Base.com</span>
@@ -844,9 +845,15 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
   if(mo&&window.Lenis){lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))}});
     (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);}
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var el=document.querySelector(id);if(!el)return;e.preventDefault();
-    var z=parseFloat(document.body.style.zoom)||1;var y=(el.getBoundingClientRect().top)*z+scrollY-(id==='#demo'?200:0);
+    var z=parseFloat(document.body.style.zoom)||1;var y=el.getBoundingClientRect().top+scrollY-(id==='#demo'?200*z:(id==='#top'?0:72));
     if(lenis)lenis.scrollTo(Math.max(0,y));else scrollTo({top:y,behavior:'smooth'});});});
 
+
+  /* nav scrollspy: underline the menu item of the section in view */
+  (function(){var ls=[].slice.call(document.querySelectorAll('.nav .links a'));var tg=ls.map(function(a){return document.querySelector(a.getAttribute('href'))});
+    function spy(){var vh=innerHeight,best=-1,bt=-1e9;tg.forEach(function(el,i){if(!el)return;var r=el.getBoundingClientRect(),t=r.top,b=r.bottom;if(t<vh*.45&&b>vh*.45&&t>bt){bt=t;best=i}});
+      ls.forEach(function(a,i){a.classList.toggle('on',i===best)})}
+    addEventListener('scroll',spy,{passive:true});spy()})();
   /* reveal */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.rv,.rv-s,.stat,.badge').forEach(function(el){io.observe(el)});
