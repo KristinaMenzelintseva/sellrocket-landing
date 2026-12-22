@@ -432,6 +432,11 @@ html.mo .badge.vis::after{animation:shine 1.4s var(--ease) .5s both}
 html.mo .hcard .mockw{animation:mockIn 1.4s cubic-bezier(.22,1,.36,1) .35s both}
 html.mo .hcard .mock{transform:perspective(2200px) translate3d(0,calc((1 - var(--mk,0))*220px),0) rotateX(calc((1 - var(--mk,0))*18deg)) scale(calc(.94 + var(--mk,0)*.06))}
 @keyframes mockIn{from{opacity:0;transform:translate3d(0,120px,0)}to{opacity:1;transform:none}}
+/* take control: syntico-style recede (pinned at its bottom edge, content tilts back into depth and fades) */
+.cstage{position:relative;background:var(--bg)}
+.cplane{transform-origin:50% 50%}
+html.mo .cstage.on .ctl{position:sticky;perspective:1400px}
+html.mo .cstage.on .cplane{transform-style:preserve-3d;will-change:transform,opacity}
 /* hero: pointer light + scroll depth */
 .hcard::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s;
   background:radial-gradient(520px 380px at var(--hx,50%) var(--hy,30%),#ffffff26,transparent 70%)}
@@ -599,7 +604,8 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
 </section>
 
 <!-- 4 · take control -->
-<section class="sec ctl" id="processes">
+<div class="cstage">
+<section class="sec ctl" id="processes"><div class="cplane">
   <div class="head">
     <div class="hd">
       <span class="badge rv">SellRocket</span>
@@ -627,7 +633,8 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
       </div>
     </div>
   </div>
-</section>
+</div></section>
+</div>
 
 <!-- 5 · alternative + accordion -->
 <section class="sec alt">
@@ -918,6 +925,20 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
   goC(0);
   document.querySelectorAll('.case .nav-ar button').forEach(function(b,k){b.addEventListener('click',function(){st.animate([{opacity:1},{opacity:.55},{opacity:1}],{duration:500})})});
 
+
+  /* take control: pinned recede, values match syntico.de hero (z -620, rotX 26deg, scale .92, y -60, fade .673-.923) */
+  var cst=document.querySelector('.cstage'),csec=cst&&cst.querySelector('.ctl'),cpl=cst&&cst.querySelector('.cplane');
+  function cLayout(){if(!cst)return;var z=parseFloat(document.body.style.zoom)||1,vh=innerHeight/z,on=mo&&innerWidth>=1100;
+    cst.classList.toggle('on',on);
+    if(!on){cst.style.height='';csec.style.top='';cpl.style.transform='';cpl.style.opacity='';return}
+    var h=csec.offsetHeight,top=Math.min(0,vh-h),extra=Math.round(vh*1.4);
+    cst._top=top;cst._ex=extra;cst._vh=vh;csec.style.top=top+'px';cst.style.height=(h+extra)+'px';
+    var oy=(-top+vh/2);csec.style.perspectiveOrigin='50% '+oy+'px';cpl.style.transformOrigin='50% '+oy+'px'}
+  function cTick(){if(!cst||!cst.classList.contains('on'))return;var r=cst.getBoundingClientRect(),sr=csec.getBoundingClientRect(),span=r.height-sr.height;
+    var p=span>0?Math.max(0,Math.min(1,(sr.top-r.top)/span)):0;
+    cpl.style.transform='translate3d(0,'+(-60*p).toFixed(2)+'px,'+(-620*p).toFixed(2)+'px) rotateX('+(26*p).toFixed(3)+'deg) scale('+(1-.08*p).toFixed(4)+')';
+    var o=Math.max(0,Math.min(1,1-(p-.673)/.25));cpl.style.opacity=o.toFixed(3);cpl.style.pointerEvents=o<.05?'none':''}
+  cLayout();addEventListener('resize',cLayout);addEventListener('load',cLayout);if(window.ResizeObserver&&csec)new ResizeObserver(function(){cLayout()}).observe(csec.querySelector('.cplane'));
   /* hero: gentle depth on scroll */
   var hbg=document.querySelector('.hcard .bg'),hc=document.querySelector('.hcard'),sp=document.querySelector('.sprog'),root=document.documentElement;
   hc.addEventListener('pointermove',function(e){var r=hc.getBoundingClientRect();hc.style.setProperty('--hx',((e.clientX-r.left)/r.width*100)+'%');hc.style.setProperty('--hy',((e.clientY-r.top)/r.height*100)+'%')});
@@ -934,7 +955,7 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
       vel+= (Math.abs(y-lastY)-vel)*.12;lastY=y;
       if(track){var an=track.getAnimations&&track.getAnimations()[0];if(an)an.playbackRate=1+Math.min(6,vel/6)}
     }
-    requestAnimationFrame(tick)}
+    cTick();requestAnimationFrame(tick)}
   requestAnimationFrame(tick);
 })();
 </script>
