@@ -80,8 +80,8 @@ html.mo .rv-s.vis{opacity:1;transform:none}
 .hcard{margin-top:8px;height:1101px;border-radius:24px;overflow:hidden;position:relative;background:#1b1b5a}
 .hcard .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transform-origin:50% 70%}
 .hcard .txt{position:absolute;left:304px;top:98px;width:1078px;text-align:center}
-.hcard h1{font:400 80px/94.78px var(--sans);letter-spacing:-2.6px;text-wrap:balance}
-.hcard h1 em{display:block;font-size:84px;letter-spacing:-1px;line-height:94.78px}
+.hcard h1{font:400 80px/82px var(--sans);letter-spacing:-2.6px;text-wrap:balance}
+.hcard h1 em{display:block;font-size:84px;letter-spacing:-1px;line-height:84px}
 .hcard h1 b{font-weight:500}
 .hcard .sub{margin:12px auto 32px;font:500 19px/26px var(--sans);letter-spacing:-.5px;max-width:1078px;text-wrap:balance}
 .hcard .btn{padding-right:10px}
@@ -348,8 +348,8 @@ html.mo .tc.rv{transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(
   .nav .links,.nav .lang{display:none}
   .hcard{height:auto;min-height:640px;padding:72px 16px 0;border-radius:18px}
   .hcard .txt{position:relative;left:auto;top:auto;width:100%;z-index:1}
-  .hcard h1{font-size:40px;line-height:46px;letter-spacing:-1px}
-  .hcard h1 em{font-size:42px;line-height:48px}
+  .hcard h1{font-size:40px;line-height:42px;letter-spacing:-1px}
+  .hcard h1 em{font-size:42px;line-height:44px}
   .hcard .sub{font-size:16px;line-height:23px}
   .hcard .bg{object-position:24% 100%}
   .hcard .mockw{display:none}
@@ -434,9 +434,10 @@ html.mo .hcard .mock{transform:perspective(2200px) translate3d(0,calc((1 - var(-
 @keyframes mockIn{from{opacity:0;transform:translate3d(0,120px,0)}to{opacity:1;transform:none}}
 /* take control: syntico-style recede (pinned at its bottom edge, content tilts back into depth and fades) */
 .cstage{position:relative;background:var(--bg)}
+html.mo .cstage.on{margin-bottom:240px}
 .cplane{transform-origin:50% 50%}
 html.mo .cstage.on .ctl{position:sticky;perspective:1400px}
-html.mo .cstage.on .cplane{transform-style:preserve-3d;will-change:transform,opacity}
+html.mo .cstage.on .cplane{will-change:transform,opacity}
 /* hero: pointer light + scroll depth */
 .hcard::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s;
   background:radial-gradient(520px 380px at var(--hx,50%) var(--hy,30%),#ffffff26,transparent 70%)}
