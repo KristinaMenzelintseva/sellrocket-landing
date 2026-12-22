@@ -970,8 +970,8 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
         var d=Math.sqrt((x-843)*(x-843)+(y-1150)*(y-1150)),ip=Math.max(0,Math.min(1,(e*900-d)/260));if(ip<=0)continue;
         var pop=ip<1?(1+Math.sin(ip*3.1416)*.6)*ip:1;
         /* idle: random sparkle, each dot flashes briefly on its own cycle */
-        var c=(s*.18+ph[k]*1.7)%1,sp=c<.03?Math.sin(c/.03*3.1416):0;
-        var a=.09+.3*sp,g=pop*(1+.35*sp);
+        var c=(s*.09+ph[k]*1.7)%1,sp=c<.07?.5-.5*Math.cos(c/.07*6.2832):0;
+        var a=.09+.13*sp,g=pop*(1+.12*sp);
         /* pointer: magnetic lens, dots near the cursor swell and push outward */
         if(pl>0){var dx=x-mx2,dy=y-my2,dd=dx*dx+dy*dy,f=Math.exp(-dd/30000)*pl;if(f>.01){var l=Math.sqrt(dd)||1;x+=dx/l*28*f;y+=dy/l*28*f;g*=1+1.1*f;a+=.35*f}}
         var r=pr[k]*g;if(r<.25)continue;cx.globalAlpha=a>1?1:a;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fill()}
