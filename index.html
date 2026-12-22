@@ -952,13 +952,21 @@ addEventListener('resize',z);document.addEventListener('DOMContentLoaded',z);})(
     var n=px.length,sc=1,mx=-9999,my=-9999,tm=-9999,vis=true,hc=cv.parentNode;
     function size(){var r=cv.getBoundingClientRect(),z=parseFloat(document.body.style.zoom)||1,d=Math.min(2,window.devicePixelRatio||1);var w=Math.round(r.width*z*d),h=Math.round(r.height*z*d);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}sc=cv.width/W}
     hc.addEventListener('pointermove',function(e){var r=hc.getBoundingClientRect(),z=parseFloat(document.body.style.zoom)||1;mx=(e.clientX/z-r.left)/r.width*W;my=(e.clientY/z-r.top)/r.height*H;tm=performance.now()});
-    hc.addEventListener('pointerleave',function(){tm=-9999});
+    hc.addEventListener('pointerleave',function(){tm=-9999;mx2=-9999});
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(hc);
+    var t0=-1,mx2=-9999,my2=-9999;
     function draw(t){if(cv.offsetParent===null)return;size();cx.setTransform(sc,0,0,sc,0,0);cx.clearRect(0,0,W,H);cx.fillStyle='#fff';
-      var s=t/1000,pl=Math.max(0,1-(t-tm)/1400);
-      for(var k=0;k<n;k++){var x=px[k],y=py[k],w=Math.sin((x*.55+y)/150-s*.9)*.5+.5;w=w*w*w*w;
-        var tw=Math.sin(s*1.6+ph[k])*.5+.5,a=.08+.14*w+.05*tw*w,g=1+.35*w;
-        if(pl>0){var dx=x-mx,dy=y-my,b=Math.exp(-(dx*dx+dy*dy)/26000)*pl;a+=.45*b;g+=.7*b}
+      if(t0<0)t0=t;var e=(t-t0)/1000,s=t/1000,pl=Math.max(0,1-(t-tm)/900);
+      mx2+=(mx-mx2)*.12;my2+=(my-my2)*.12;if(mx2<-9000){mx2=mx;my2=my}
+      for(var k=0;k<n;k++){var x=px[k],y=py[k];
+        /* intro: ripple from the bottom centre, each dot pops in */
+        var d=Math.sqrt((x-843)*(x-843)+(y-1150)*(y-1150)),ip=Math.max(0,Math.min(1,(e*900-d)/260));if(ip<=0)continue;
+        var pop=ip<1?(1+Math.sin(ip*3.1416)*.6)*ip:1;
+        /* idle: random sparkle, each dot flashes briefly on its own cycle */
+        var c=(s*.18+ph[k]*1.7)%1,sp=c<.03?Math.sin(c/.03*3.1416):0;
+        var a=.09+.3*sp,g=pop*(1+.35*sp);
+        /* pointer: magnetic lens, dots near the cursor swell and push outward */
+        if(pl>0){var dx=x-mx2,dy=y-my2,dd=dx*dx+dy*dy,f=Math.exp(-dd/30000)*pl;if(f>.01){var l=Math.sqrt(dd)||1;x+=dx/l*28*f;y+=dy/l*28*f;g*=1+1.1*f;a+=.35*f}}
         var r=pr[k]*g;if(r<.25)continue;cx.globalAlpha=a>1?1:a;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fill()}
       cx.globalAlpha=1}
     function loop(t){if(vis)draw(t);if(mo)requestAnimationFrame(loop)}
